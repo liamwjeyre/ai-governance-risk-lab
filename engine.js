@@ -26,13 +26,41 @@ const incidentSteps=['Suspend or isolate affected workflow','Capture evidence an
 const clone=x=>JSON.parse(JSON.stringify(x));
 function risk(c){return c.likelihood*c.impact;}
 function band(n){return n>=16?'Critical':n>=10?'High':n>=5?'Moderate':'Low';}
-function screen(c){const f=c.flags||[];const refs=[];if(f.includes('emotion'))refs.push({tag:'Prohibited-practice concern',text:'Workplace emotion inference without the stated medical/safety exception: stop and escalate to qualified legal review.',ref:'AI Act Article 5(1)(f)'});if(f.includes('employment'))refs.push({tag:'Potential high-risk scope',text:'Recruitment or worker evaluation: assess intended purpose, Article 6 and Annex III, including exceptions and roles.',ref:'AI Act Article 6 / Annex III(4)'});if(f.includes('direct'))refs.push({tag:'Transparency review',text:'Assess informing users of direct AI interaction and any relevant exceptions.',ref:'AI Act Article 50(1)'});if(f.includes('personal'))refs.push({tag:'Privacy review',text:'Review data protection responsibilities, access, lawful basis and whether DPIA is needed.',ref:'GDPR Articles 5, 6, 25, 35'});if(f.includes('significant'))refs.push({tag:'Individual decision safeguards',text:'Assess whether any solely automated significant decision is contemplated and relevant safeguards.',ref:'GDPR Article 22'});if(!refs.length)refs.push({tag:'Standard review',text:'No specific trigger in this limited fictional screen. Scope still needs qualified review.',ref:'AI Act Article 2–6; GDPR as applicable'});return refs;}
+function screen(c){const f=c.flags||[];
+  const refs=[];
+  if(f.includes('emotion'))refs.push({tag:'Prohibited-practice concern',text:'Workplace emotion inference without the stated medical/safety exception: stop and escalate to qualified legal review.',ref:'AI Act Article 5(1)(f)'});
+  if(f.includes('employment'))refs.push({tag:'Potential high-risk scope',text:'Recruitment or worker evaluation: assess intended purpose, Article 6 and Annex III, including exceptions and roles.',ref:'AI Act Article 6 / Annex III(4)'});
+  if(f.includes('direct'))refs.push({tag:'Transparency review',text:'Assess informing users of direct AI interaction and any relevant exceptions.',ref:'AI Act Article 50(1)'});
+  if(f.includes('personal'))refs.push({tag:'Privacy review',text:'Review data protection responsibilities, access, lawful basis and whether DPIA is needed.',ref:'GDPR Articles 5, 6, 25, 35'});
+  if(f.includes('significant'))refs.push({tag:'Individual decision safeguards',text:'Assess whether any solely automated significant decision is contemplated and relevant safeguards.',ref:'GDPR Article 22'});
+  if(!refs.length)refs.push({tag:'Standard review',text:'No specific trigger in this limited fictional screen. Scope still needs qualified review.',ref:'AI Act Article 2–6; GDPR as applicable'});
+  return refs;
+}
 function status(c,incidents=[]){const f=c.flags||[];if(f.includes('emotion'))return {key:'stop',label:'Stop / legal escalation',reason:'Prohibited-practice concern cannot be overridden by evidence or score.'};if(incidents.some(i=>i.caseId===c.id&&i.state!=='Exercise closed'))return {key:'paused',label:'Incident hold',reason:'An open incident exercise requires containment and accountable review.'};if(f.includes('employment')||f.includes('significant'))return {key:'specialist',label:'Specialist review',reason:'Potential high-risk / significant decision; qualified assessment required regardless of checklist.'};const missing=c.evidence.filter(x=>!x).length;if(missing)return {key:'evidence',label:'Evidence gap',reason:`${missing} simulated evidence item${missing===1?'':'s'} outstanding.`};if(risk(c)>=10)return {key:'specialist',label:'Specialist review',reason:'Internal residual risk is high or critical; cannot advance on checklist alone.'};return {key:'ready',label:'Eligible for human review',reason:'All fictional evidence is marked present and no simulated hard stop. Not approval.'};}
-function summary(cs,is){let tally={stop:0,paused:0,specialist:0,evidence:0,ready:0};cs.forEach(c=>tally[status(c,is).key]++);return {total:cs.length,tally,present:cs.reduce((s,c)=>s+c.evidence.filter(Boolean).length,0),required:cs.length*controls.length,openIncidents:is.filter(i=>i.state!=='Exercise closed').length};}
-function setEvidence(c,idx,value){if(!Number.isInteger(idx)||idx<0||idx>=controls.length)throw Error('Invalid evidence index');c.evidence[idx]=value?1:0;return c;}
-function setRisk(c,l,i){if(![l,i].every(x=>Number.isInteger(x)&&x>=1&&x<=5))throw Error('Risk ratings must be integers 1–5');c.likelihood=l;c.impact=i;return c;}
-function incidentStep(incident,idx,value){if(incident.state==='Exercise closed')throw Error('Closed exercise is read-only');if(!Number.isInteger(idx)||idx<0||idx>=incidentSteps.length)throw Error('Invalid step');incident.steps[idx]=!!value;incident.state=incident.steps[0]&&incident.steps[1]?'Contained':'Reported';return incident;}
+function summary(cs,is){let tally={stop:0,paused:0,specialist:0,evidence:0,ready:0};
+  cs.forEach(c=>tally[status(c,is).key]++);
+  return {total:cs.length,tally,present:cs.reduce((s,c)=>s+c.evidence.filter(Boolean).length,0),required:cs.length*controls.length,openIncidents:is.filter(i=>i.state!=='Exercise closed').length};
+}
+function setEvidence(c,idx,value){if(!Number.isInteger(idx)||idx<0||idx>=controls.length)throw Error('Invalid evidence index');
+  c.evidence[idx]=value?1:0;
+  return c;
+}
+function setRisk(c,l,i){if(![l,i].every(x=>Number.isInteger(x)&&x>=1&&x<=5))throw Error('Risk ratings must be integers 1–5');
+  c.likelihood=l;
+  c.impact=i;
+  return c;
+}
+function incidentStep(incident,idx,value){if(incident.state==='Exercise closed')throw Error('Closed exercise is read-only');
+  if(!Number.isInteger(idx)||idx<0||idx>=incidentSteps.length)throw Error('Invalid step');
+  incident.steps[idx]=!!value;
+  incident.state=incident.steps[0]&&incident.steps[1]?'Contained':'Reported';
+  return incident;
+}
 function closeIncident(incident){if(!incident.steps.every(Boolean))return false;incident.state='Exercise closed';return true;}
-function csv(cs,is){let quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';return [['Use case','Name','Business area','Owner role','Screening flags','Likelihood','Impact','Internal score','Internal band','Evidence present','Governance status','Reason'],...cs.map(c=>[c.id,c.name,c.area,c.owner,screen(c).map(s=>s.tag).join('; '),c.likelihood,c.impact,risk(c),band(risk(c)),c.evidence.filter(Boolean).length,status(c,is).label,status(c,is).reason])].map(r=>r.map(quote).join(',')).join('\n');}
-const api={controls,cases,fixtureIncidents,incidentSteps,clone,risk,band,screen,status,summary,setEvidence,setRisk,incidentStep,closeIncident,csv};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Governance=api;
+function csv(cs,is){let quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+  return [['Use case','Name','Business area','Owner role','Screening flags','Likelihood','Impact','Internal score','Internal band','Evidence present','Governance status','Reason'],...cs.map(c=>[c.id,c.name,c.area,c.owner,screen(c).map(s=>s.tag).join('; '),c.likelihood,c.impact,risk(c),band(risk(c)),c.evidence.filter(Boolean).length,status(c,is).label,status(c,is).reason])].map(r=>r.map(quote).join(',')).join('\n');
+}
+const api={controls,cases,fixtureIncidents,incidentSteps,clone,risk,band,screen,status,summary,setEvidence,setRisk,incidentStep,closeIncident,csv};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+else root.Governance=api;
 })(typeof window!=='undefined'?window:globalThis);
