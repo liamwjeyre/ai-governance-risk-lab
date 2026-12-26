@@ -5,6 +5,20 @@ Liam Worthington-Eyre | Independent, AI-assisted portfolio prototype
 
 [Open the interactive demonstration](https://liamwjeyre.github.io/ai-governance-risk-lab/)
 
+## Personal project case study
+
+[Read the full case study](https://liamwjeyre.github.io/ai-governance-risk-lab/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/ai-governance-risk-lab/)
+
+**Make responsible AI operational, not a checklist exercise.**
+
+- **Business problem:** Teams can prioritise an appealing use case while overlooking its actual purpose, sensitive inputs, affected groups, failure modes and control evidence. A numerical risk score alone cannot resolve those issues.
+- **Experience informing the design:** My background in enterprise support leadership, external and internal interviews, talent development and internal AI enablement gives me a strong appreciation for accountability and careful handling of information. My digital transformation studies inform the governance perspective. This is a proposed framework and educational exercise, not evidence that I have served as a legal, compliance or AI risk officer.
+- **Solution decision:** I designed independent routing rules for hard stops, unresolved incidents, missing evidence and specialist review. The register, matrix and evidence markers give decision-makers context rather than automatic approval. The scenario log makes changes visible while recognising that real assurance requires qualified experts, appropriate evidence and durable records.
+- **Enterprise implementation proposal:** Create an AI use-case inventory with intended purpose, affected parties, owners and qualified privacy, security, legal and risk stakeholders. Review data access, evaluation, monitoring, human oversight and incident readiness; document evidence and escalate unresolved concerns. Pilot only within formally approved scope; use an incident exercise and documented review before any controlled rollout or restart.
+- **Success measures:** Control evidence, Review quality, Operational monitoring, Governance effectiveness.
+
+**Prototype evidence (not production results):** The fictional register contains nine use cases, with two eligible for human review and seven routed to hold, specialist review, evidence gap or stop. Evidence coverage is 45 of 72 simulated items. The model is not a legal classification, compliance certification, real audit or approval system.
+
 ## Business objective
 
 Effective AI governance connects a proposed system to its intended purpose, accountable stakeholders, affected groups, operational risk, control evidence and human decisions before deployment. This educational prototype simulates those decisions for nine fictional enterprise use cases; it supports an interview discussion about responsible adoption, not a legal determination or production compliance system.
