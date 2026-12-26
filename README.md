@@ -119,3 +119,7 @@ The control library borrows broad themes from these references. Controls are not
 ## Portfolio integrity
 
 Independent AI-assisted prototype; all case descriptions, risks, owners, evidence markers and incidents are fictional. No actual Shopify code, employee information, customer records, biometrics, credentials or other sensitive material are included. No model calls, data ingestion, external service, persistent storage, employee scoring or automated consequential decisions. This is a demonstration of governance operating model design and responsible AI enablement, not legal advice or a compliance certification.
+
+## Visual assets
+
+Project-specific vector artwork, SVG navigation icons, favicons and social preview graphics are maintained in the central [portfolio assets directory](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). The published project uses the sibling <code>../assets/</code> path on GitHub Pages; for a fully offline visual preview, place that directory alongside the cloned project folder (the application logic remains independent of the artwork).
