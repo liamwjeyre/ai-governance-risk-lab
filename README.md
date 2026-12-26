@@ -5,19 +5,15 @@ Liam Worthington-Eyre | Independent, AI-assisted portfolio prototype
 
 [Open the interactive demonstration](https://liamwjeyre.github.io/ai-governance-risk-lab/)
 
-## Personal project case study
+## What I wanted to explore
 
-[Read the full case study](https://liamwjeyre.github.io/ai-governance-risk-lab/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/ai-governance-risk-lab/)
+A checklist is useful, but I would not want the presence of a tick to be mistaken for permission to deploy AI. This lab is my way of exploring the decisions a team needs to make before a pilot and when something goes wrong.
 
-**Make responsible AI operational, not a checklist exercise.**
+The risk matrix is separate from controls such as missing evidence, open incidents or hard stops. Even a low risk score cannot bypass those checks. I included an incident exercise and session-only review log so someone can follow the decision without treating the demo as an actual audit.
 
-- **Business problem:** Teams can prioritise an appealing use case while overlooking its actual purpose, sensitive inputs, affected groups, failure modes and control evidence. A numerical risk score alone cannot resolve those issues.
-- **Experience informing the design:** My background in enterprise support leadership, external and internal interviews, talent development and internal AI enablement gives me a strong appreciation for accountability and careful handling of information. My digital transformation studies inform the governance perspective. This is a proposed framework and educational exercise, not evidence that I have served as a legal, compliance or AI risk officer.
-- **Solution decision:** I designed independent routing rules for hard stops, unresolved incidents, missing evidence and specialist review. The register, matrix and evidence markers give decision-makers context rather than automatic approval. The scenario log makes changes visible while recognising that real assurance requires qualified experts, appropriate evidence and durable records.
-- **Enterprise implementation proposal:** Create an AI use-case inventory with intended purpose, affected parties, owners and qualified privacy, security, legal and risk stakeholders. Review data access, evaluation, monitoring, human oversight and incident readiness; document evidence and escalate unresolved concerns. Pilot only within formally approved scope; use an incident exercise and documented review before any controlled rollout or restart.
-- **Success measures:** Control evidence, Review quality, Operational monitoring, Governance effectiveness.
+The example contains nine fictional use cases. Two are eligible for human review, seven are held or escalated, and 45 of 72 evidence markers are present. This is an educational design informed by my operational leadership experience, not a legal opinion, verified compliance assessment or production approval.
 
-**Prototype evidence (not production results):** The fictional register contains nine use cases, with two eligible for human review and seven routed to hold, specialist review, evidence gap or stop. Evidence coverage is 45 of 72 simulated items. The model is not a legal classification, compliance certification, real audit or approval system.
+[Read the case study](https://liamwjeyre.github.io/ai-governance-risk-lab/case-study.html) · [Try the demo](https://liamwjeyre.github.io/ai-governance-risk-lab/)
 
 ## Business objective
 
@@ -85,7 +81,7 @@ Local engine tests pass. Optional browser suite: install Playwright and its Chro
 
 ## Screening and operational risk model
 
-Internal likelihood and impact each range from 1–5. Score = likelihood × impact. Low 1–4, moderate 5–9, high 10–15, critical 16–25. The ratings are fictional workshop inputs, not probabilities, validated residual risk or legal AI Act classifications.
+Internal likelihood and impact each range from 1 to 5. Score = likelihood × impact. Low 1 to 4, moderate 5 to 9, high 10 to 15, critical 16 to 25. The ratings are fictional workshop inputs, not probabilities, validated residual risk or legal AI Act classifications.
 
 Routing precedence (first matched):
 
@@ -102,9 +98,9 @@ The deliberately limited hand-labelled screening flags are not NLP or an exhaust
 
 These are screening anchors, not a complete legal assessment. For actual application, consult official consolidated text, official guidance and qualified legal/privacy/security specialists.
 
-- [Regulation (EU) 2024/1689 — EU AI Act, EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689): Article 4 (AI literacy); Article 5(1)(f) (workplace/education emotion inference, with medical/safety exception); Article 6 and Annex III(4) (risk scope including employment); Articles 9–15 (risk, documentation, oversight and robustness for relevant systems); Article 26 (relevant deployer duties); Article 50 (transparency); Articles 72–73 (monitoring and incident reporting, where applicable).
+- [Regulation (EU) 2024/1689: EU AI Act, EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689): Article 4 (AI literacy); Article 5(1)(f) (workplace/education emotion inference, with medical/safety exception); Article 6 and Annex III(4) (risk scope including employment); Articles 9 to 15 (risk, documentation, oversight and robustness for relevant systems); Article 26 (relevant deployer duties); Article 50 (transparency); Articles 72 to 73 (monitoring and incident reporting, where applicable).
 - [European Commission AI Act framework](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai): official overview of the risk-based approach.
-- [Regulation (EU) 2016/679 — GDPR, EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng): Articles 5–6 (processing and lawful basis), Article 22 (solely automated decisions producing legal/similarly significant effects), Article 25 (privacy by design), Article 35 (DPIA where required).
+- [Regulation (EU) 2016/679: GDPR, EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng): Articles 5 to 6 (processing and lawful basis), Article 22 (solely automated decisions producing legal/similarly significant effects), Article 25 (privacy by design), Article 35 (DPIA where required).
 
 The control library borrows broad themes from these references. Controls are not an exhaustive set of legally required documents and applicability is context-dependent. EU regulatory references checked 25 December 2026; check current law before real use.
 
@@ -122,4 +118,4 @@ Independent AI-assisted prototype; all case descriptions, risks, owners, evidenc
 
 ## Visual assets
 
-Project-specific vector artwork, SVG navigation icons, favicons and social preview graphics are maintained in the central [portfolio assets directory](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). The published project uses the sibling <code>../assets/</code> path on GitHub Pages; for a fully offline visual preview, place that directory alongside the cloned project folder (the application logic remains independent of the artwork).
+The artwork, icons and sharing images live in the [portfolio assets folder](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). For a local preview with the original styling, put that folder alongside this project so the relative `../assets/` paths work. The app logic does not need the artwork.
